@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0b14">
+<meta name="description" content="Download WAiNK for Android. Identify a car from a photo, compare U.S. asking prices, and look up vehicle details from a VIN.">
+<title>WAiNK • Car scanner for Android</title>
+<style>
+:root{color-scheme:dark;--ink:#f6f7ff;--muted:#b8bbce;--edge:#ffffff22;--blue:#70e3fa;--pink:#ff79ba}
+*{box-sizing:border-box}
+body{margin:0;background:#0a0b14;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main,header,footer{width:min(1190px,89%);margin:auto}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:6px}
+a:hover{color:var(--blue)}
+svg{display:block;flex:none}
+header,.logo,.source,.button,.meta,.tag,summary{display:flex;align-items:center}
+header{justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--edge)}
+.logo{font-weight:900;font-size:26px;letter-spacing:-1.15px;gap:10px}
+.source{font-size:14px;font-weight:600;text-decoration:none;gap:9px}
+.hero{display:grid;grid-template-columns:47% 53%;align-items:center;padding:clamp(46px,5.8vw,78px) 0}
+.tag{font:700 11.5px/1.35 ui-monospace,"Courier New",monospace;text-transform:uppercase;letter-spacing:1.65px;gap:10px;color:var(--blue)}
+.tag:before{content:'';width:20px;height:2px;background:currentColor}
+h1{font-size:clamp(41px,6vw,79px);line-height:1.02;letter-spacing:-.069em;font-weight:800;margin:23px 0 20px}
+h1 span{display:block;color:var(--pink);background:linear-gradient(100deg,#71e6fc,#b9b2ff 42%,#ff7dbd 85%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+p{margin:0;color:var(--muted)}
+.intro{font-size:clamp(16px,1.3vw,19px);max-width:405px;width:95%}
+.button{display:inline-flex;gap:13px;text-decoration:none;justify-content:center;background:var(--ink);color:#0b0c15;border-radius:12px;font-size:17px;font-weight:750;letter-spacing:-.3px;margin-top:30px;padding:17px 28px;line-height:1;transition:background .2s}
+.button:hover{background:var(--blue);color:#0b0c15}
+.meta{font-size:13px;flex-wrap:wrap;margin-top:11px;color:#acafc7;gap:9px}
+.meta i{width:3px;height:3px;border-radius:50%;background:#8f91aa}
+.art{position:relative;isolation:isolate}
+.art:before{content:'';position:absolute;inset:-9% -5%;background:radial-gradient(ellipse at 55% 50%,#7557de40,transparent 67%);z-index:-1}
+.scene{width:100%;height:auto;border-radius:22px;outline:1px solid #ffffff17;outline-offset:-1px}
+.features{border-block:1px solid var(--edge);padding:35px 0;display:grid;grid-template-columns:repeat(3,1fr)}
+article{padding:0 clamp(20px,3vw,46px)}
+article:first-child{padding-left:0}article:last-child{padding-right:0}article+article{border-left:1px solid var(--edge)}
+h2{margin:0 0 9px;display:flex;gap:12px;align-items:center;font-size:19px;letter-spacing:-.55px;line-height:1.25}
+h2 svg,.icon{stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;stroke:currentColor;fill:none}
+h2 svg{color:var(--blue);width:23px;height:23px}
+article:nth-child(2) svg{color:#b5abff}
+article:last-child svg{color:var(--pink)}
+article p{font-size:15px;line-height:1.6}
+details{padding:22px 0;border-bottom:1px solid var(--edge)}
+summary{cursor:pointer;list-style:none;font-weight:600;gap:15px;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--blue);font-size:24px;line-height:1;font-weight:400}
+details[open] summary:after{content:'−'}
+details p{margin-top:13px;font-size:15px;max-width:800px}
+code{overflow-wrap:anywhere;display:block;font-size:13px;color:var(--blue);margin-top:8px}
+footer{font-size:13px;line-height:1.75;color:#a3a6be;padding:28px 0 40px}
+footer a{white-space:nowrap}
+@media(max-width:960px){.hero{grid-template-columns:48% 52%}h1{font-size:5.7vw}.intro{font-size:16px;max-width:91%}.button{margin-top:24px;padding:15px 23px}.meta{font-size:12px}article{padding:0 18px}article p{font-size:14px}h2{font-size:17px;gap:8px}}
+@media(max-width:740px){main,header,footer{width:min(89%,520px)}header{padding:16px 0}.logo{font-size:22px;gap:8px}.logo svg{width:30px;height:30px}.source{font-size:13px;gap:6px}.hero{grid-template-columns:1fr;padding:32px 0;gap:28px}h1{font-size:clamp(35px,10.4vw,62px);margin:15px 0 13px}.intro{max-width:440px;width:100%}.scene{border-radius:16px}.button{margin-top:23px;width:100%;padding:16px}.meta{justify-content:center}.features{grid-template-columns:1fr;padding:0}.features article{padding:23px 0}.features article+article{border-left:0;border-top:1px solid var(--edge)}h2{font-size:18px;gap:11px}article p{font-size:15px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true">
+<defs><linearGradient id="optic" x1="0" y1=".1" x2=".85" y2="1"><stop stop-color="#33efeb"/><stop offset=".35" stop-color="#6abcf3"/><stop offset=".65" stop-color="#c883f3"/><stop offset="1" stop-color="#ff4ca8"/></linearGradient>
+<path id="blade" d="M0-4-5-26Q0-28 5-26L4-4Z"/></defs>
+<circle cx="32" cy="32" r="32" fill="url(#optic)"/><g fill="white" transform="translate(32 32) rotate(-12)">
+<use href="#blade"/><use href="#blade" transform="rotate(45)"/><use href="#blade" transform="rotate(90)"/><use href="#blade" transform="rotate(135)"/><use href="#blade" transform="rotate(180)"/><use href="#blade" transform="rotate(225)"/><use href="#blade" transform="rotate(270)"/><use href="#blade" transform="rotate(315)"/><circle r="10"/><circle r="7" fill="#161526"/><circle cx="2.5" cy="-2.5" r="2.3"/></g></svg>WAiNK</div>
+<a class="source" href="https://github.com/BabyCRTTV/WAiNK"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6M17 6l6 6-6 6m-3-15L10 21"/></svg>Source on GitHub</a>
+</header>
+<main>
+<section class="hero">
+<div>
+<div class="tag">Car scanner for Android</div>
+<h1>Spot a car.<span>Find its value.</span></h1>
+<p class="intro">Point your camera at a car and hold to scan. See a likely make, model and generation, then compare asking prices.</p>
+<a class="button" href="https://github.com/BabyCRTTV/WAiNK/releases/download/v1.0.0/WAiNK-1.0.apk" download="WAiNK-1.0.apk"><svg class="icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4" stroke-width="2.2"/></svg>Download APK</a>
+<div class="meta">Version 1.0<i></i>57.6 MiB<i></i>Android 8.0+</div>
+</div>
+<div class="art">
+<svg class="scene" viewBox="0 0 680 500" role="img" aria-labelledby="art-title" xmlns="http://www.w3.org/2000/svg">
+<title id="art-title">An illustrated violet sports coupe framed by cyan and pink scan brackets at dusk</title>
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101b38"/><stop offset=".32" stop-color="#3a437f"/><stop offset=".68" stop-color="#b170a6"/><stop offset="1" stop-color="#ffa886"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe2bc"/><stop offset="1" stop-color="#ff6da5"/></linearGradient>
+<linearGradient id="road" x2=".08" y2="1"><stop stop-color="#39406b"/><stop offset=".53" stop-color="#202648"/><stop offset="1" stop-color="#10152f"/></linearGradient>
+<linearGradient id="body" x1=".37" y1=".1" x2=".51" y2=".93"><stop stop-color="#b4cfff"/><stop offset=".24" stop-color="#7668e5"/><stop offset=".37" stop-color="#b091ff"/><stop offset=".53" stop-color="#4e3bac"/><stop offset=".86" stop-color="#261c68"/><stop offset="1" stop-color="#5840c3"/></linearGradient>
+<linearGradient id="hood" x1="0" y1=".4" x2=".86" y2=".65"><stop stop-color="#6a8aed"/><stop offset=".55" stop-color="#bcafff"/><stop offset="1" stop-color="#856ce8"/></linearGradient>
+<linearGradient id="glass" x1=".7" y1="0" x2=".3" y2="1"><stop stop-color="#536dac"/><stop offset=".28" stop-color="#20294d"/><stop offset=".74" stop-color="#0e1227"/><stop offset="1" stop-color="#1e2c52"/></linearGradient>
+<linearGradient id="front" x1=".08" x2="1" y2=".36"><stop stop-color="#6d73e2"/><stop offset=".34" stop-color="#443784"/><stop offset=".88" stop-color="#6151c4"/><stop offset="1" stop-color="#4438a7"/></linearGradient>
+<linearGradient id="metal" x2=".3" y2="1"><stop stop-color="#eeeaff"/><stop offset=".42" stop-color="#7f8bc6"/><stop offset=".65" stop-color="#454d83"/><stop offset="1" stop-color="#afb3e9"/></linearGradient>
+<radialGradient id="glare"><stop stop-color="#9cedff" stop-opacity=".7"/><stop offset="1" stop-color="#97deff" stop-opacity="0"/></radialGradient>
+<g id="tower"><rect width="42" height="148" rx="1"/><path d="M5 7h30M5 14h20M8 26h10m3 0h9M6 44h32M8 49h9m12 0h6M8 61h7M8 72h20" fill="none" stroke="#bba4d8" stroke-width="2" opacity=".45"/></g>
+<path id="spoke" d="M-3-5-6-31-2-34 3-33 2-11 9-31 12-31 6-6Z" fill="url(#metal)"/>
+<g id="wheel"><circle r="51" fill="#060915"/><circle r="47" fill="#12142c"/><circle r="39" fill="#10172c" stroke="#060817" stroke-width="7"/><circle r="36" fill="#050a18" stroke="url(#metal)" stroke-width="3"/><circle r="27" fill="#393954" stroke="#292743" stroke-width="2"/><path d="M20-21Q31-18 30 8L20 11Z" fill="#ff5b9a"/>
+<use href="#spoke"/><use href="#spoke" transform="rotate(60)"/><use href="#spoke" transform="rotate(120)"/><use href="#spoke" transform="rotate(180)"/><use href="#spoke" transform="rotate(240)"/><use href="#spoke" transform="rotate(300)"/><circle r="9" fill="#181f3a" stroke="#949cd1" stroke-width="2"/><circle r="4.5" fill="#858ac2"/><path d="M-43 0A43 43 0 0 1 29-32" fill="none" stroke="#484067" stroke-width="2"/></g>
+<g id="palm" fill="#191b3b"><path d="M0 208Q-3 75 22 1L25 4Q8 95 15 208Z"/><path d="M22 6Q6-27-53-8L-36-7-39-3-20-6-24-2-7-3Q-45-4-58 33L-43 23-46 28-31 16-33 23-18 12-21 19 15 7Q-20 27-1 65L0 47 4 52 5 33 7 41 11 25 14 31 23 9Q42 39 43 61L48 36 50 40Q55 22 33 9L64 25 61 18 83 30 80 24 99 34Q87 0 35 2L62-7 60-11 84-14Q49-27 26 0Q36-22 55-34L42-30 44-35Q24-31 21-6Q12-34-21-29L-4-20-10-19 6-13Z"/></g>
+</defs>
+<rect width="680" height="307" fill="url(#sky)"/>
+<circle cx="211" cy="202" r="103" fill="url(#sun)"/>
+<path d="M0 107 155 98 262 100 102 107ZM346 141 544 124 649 128 470 137ZM10 171 121 163 240 166 99 172Z" fill="#ecafdb" opacity=".32"/>
+<g fill="#514374" opacity=".88">
+<use href="#tower" x="-6" y="129"/><use href="#tower" x="41" y="157"/><use href="#tower" x="80" y="199"/><use href="#tower" x="112" y="214"/><use href="#tower" x="147" y="230"/><use href="#tower" x="245" y="185"/><use href="#tower" x="287" y="153"/><use href="#tower" x="334" y="122"/><use href="#tower" x="379" y="163"/><use href="#tower" x="432" y="136"/><use href="#tower" x="481" y="161"/><use href="#tower" x="521" y="172"/><use href="#tower" x="559" y="204"/><use href="#tower" x="612" y="132"/><use href="#tower" x="653" y="140"/>
+</g>
+<path d="M0 275V188H57V215H78V249H128V240H184V226H226V246H317V171H350V183H410V150H437V188H490V211H524V217H610V201H660V170H680V295Z" fill="#29294f"/>
+<path d="M45 234H10M9 241H51M324 184H343M324 193H335M620 216h25M620 222h29" stroke="#e9a2af" stroke-width="2.5" opacity=".65"/>
+<use href="#palm" transform="translate(25 91) scale(.94)"/><use href="#palm" transform="translate(106 178)scale(.47)"/><use href="#palm" transform="translate(646 69)scale(-1.16 1.16)"/><use href="#palm" transform="translate(571 146)scale(-.62 .62)"/>
+<rect y="269" width="680" height="231" fill="url(#road)"/>
+<path d="M0 292 680 258 M0 328 677 281M0 452 680 361M0 486 680 393" fill="none" stroke="#b596db" stroke-width="2" opacity=".25"/>
+<path d="M0 361 233 333 287 337 0 377ZM352 425 680 380V390L412 431Z" fill="#ffa2c0" opacity=".55"/>
+<path d="M0 385 110 371 184 385 13 439H0Z" fill="#66a6f4" opacity=".19"/>
+<g transform="translate(0 -6)">
+<path d="M63 397 119 347 577 297 650 322 575 358 307 416H95Z" fill="#0b0b22" opacity=".74"/>
+<ellipse cx="332" cy="359" rx="268" ry="36" transform="rotate(-5 332 359)" fill="#08091b"/>
+<path d="M74 313 132 287 327 241 563 227 601 291 589 331 501 347 336 381 217 401 95 390Z" fill="#0b0920"/>
+<ellipse cx="120" cy="365" rx="33" ry="37" fill="#090b1c"/>
+<use href="#wheel" transform="translate(545 318) scale(.72 .88)"/>
+<use href="#wheel" transform="translate(295 354) scale(.88 1.05)"/>
+<path d="M508 223 543 201 546 203 546 216 579 215V205L535 201 534 195 608 193 612 200 588 203 591 228Z" fill="#302164" stroke="#be96f2" stroke-width="1.5"/>
+<path d="M534 195 605 191 612 195 544 198Z" fill="#eebdff"/>
+<path d="M67 347 72 302 86 287Q119 262 216 235L319 180Q338 166 386 166L443 169Q465 171 494 186L551 217 595 222 608 246 604 264 612 284 603 320 587 325Q583 257 544 262Q506 266 501 336L350 374Q348 290 294 293Q243 295 235 380L205 391 82 378Z" fill="url(#body)" stroke="#1b194a" stroke-width="2"/>
+<path d="M213 238 321 181Q344 165 389 168L444 170 399 177 346 191 307 240Z" fill="#e2c3fb"/>
+<path d="M220 235 326 185Q359 176 398 181L346 245 260 241Z" fill="url(#glass)" stroke="#312b61" stroke-width="3"/>
+<path d="M225 234 328 186 375 181 319 208 312 208 261 235Z" fill="#98bcf9" opacity=".32"/>
+<path d="M268 237 319 214 352 215 342 241Z" fill="#0d0f23"/>
+<path d="M356 245 404 181Q432 176 464 186L531 218 478 229Z" fill="url(#glass)" stroke="#181935" stroke-width="3"/>
+<path d="M417 184Q442 181 461 187L505 208 397 212Z" fill="#786dbc" opacity=".33"/>
+<path d="M428 180 447 182 472 229 456 231Z" fill="#0c1029"/>
+<path d="M464 188 530 218 489 224Z" fill="#111430"/>
+<path d="M360 247 532 219 574 219M350 254 523 234 562 232 592 241" fill="none" stroke="#dec2ff" stroke-width="2"/>
+<path d="M70 296 97 279 217 237 350 249 254 283 210 315 113 314Z" fill="url(#hood)"/>
+<path d="M78 288 214 238 244 241 126 284 96 302ZM169 298 272 253 320 250 216 294Z" fill="#5d5eb1" opacity=".67"/>
+<path d="M124 286 222 248 256 246 238 254 172 289Z" fill="#d5ecff" opacity=".63"/>
+<path d="M76 296 141 311 217 304Q247 280 281 274L372 248 255 305Q231 330 235 378L208 390 68 375 63 357 68 334Z" fill="url(#front)"/>
+<path d="M72 319 113 333 190 334 239 318 228 358 220 377 126 375 68 364Z" fill="#332d7c"/>
+<path d="M97 341 192 343 186 366 103 363Z" fill="#0d0c25"/>
+<path d="M101 350 188 353M105 357 185 359" stroke="#444075" stroke-width="1.5"/>
+<path d="M76 337 91 341 94 363 70 356ZM201 340 232 326 221 361 194 367Z" fill="#0a0d22"/>
+<path d="M74 298 111 306 130 324 79 316ZM153 320 180 300 250 287 230 308Z" fill="#121531" stroke="#9fbcff" stroke-width="2"/>
+<path d="M78 302 110 310 119 319 81 312ZM166 315 181 304 241 292 228 304Z" fill="#eaffff"/>
+<path d="M76 326 97 330M202 324 232 313" stroke="#ffa098" stroke-width="4"/>
+<path d="M64 363 112 374 200 377 235 365 232 380 205 391 102 388 63 376Z" fill="#5847b4"/>
+<path d="M58 375 114 384 204 387 236 374 236 386 207 398 112 395 57 384Z" fill="#151634"/>
+<path d="M65 369 124 379 202 382 228 373" stroke="#a7adff" stroke-width="2" fill="none"/>
+<path d="M282 284 518 235 574 232 542 239 330 296Z" fill="#dfc1ff" opacity=".53"/>
+<path d="M333 290 491 253 474 306 373 341 344 312Z" fill="#382b91"/>
+<path d="M352 360 495 321 505 302 502 337 349 376Z" fill="#191646"/>
+<path d="M352 363 499 326 500 332 350 372Z" fill="#bc65e3"/>
+<path d="M354 254 365 336 469 310 483 261 477 232" stroke="#251a67" stroke-width="1.6" fill="none"/>
+<path d="M437 252 462 248 461 254 438 258Z" fill="#1b1653"/>
+<path d="M446 253 462 250" stroke="#b690ec" stroke-width="2"/>
+<path d="M341 248 361 241 371 227 393 222Q407 226 401 239L383 245 371 243 363 250Z" fill="#1c1c47"/>
+<path d="M368 235Q376 221 398 224L401 230 388 236Z" fill="#bbadff"/>
+<path d="M237 375Q243 292 293 289Q346 287 352 359M501 327Q509 256 545 258Q581 256 586 311" fill="none" stroke="#b78cff" stroke-width="2.5"/>
+<path d="M565 237 605 240 604 256 582 258Z" fill="#361454"/>
+<path d="M575 241 604 243 603 251 585 253Z" fill="#ff588b"/>
+<path d="M585 263 609 261M582 278 604 275 603 310 590 315" stroke="#f27cc6" fill="none" stroke-width="2"/>
+<ellipse cx="201" cy="305" rx="76" ry="33" fill="url(#glare)" transform="rotate(-11 201 305)"/><ellipse cx="94" cy="309" rx="46" ry="26" fill="url(#glare)"/>
+</g>
+<g fill="none" stroke-linecap="round" stroke-width="4">
+<path d="M40 123V89Q40 83 46 83H82M598 83H634Q640 83 640 89V123" stroke="#78efff"/>
+<path d="M40 399V433Q40 439 46 439H82M598 439H634Q640 439 640 433V399" stroke="#ff76b5"/>
+</g>
+<path d="M326 116 340 124 354 116V124L340 133 326 124Z" fill="#ff79b8"/>
+<text fill="#f7f6ff" font-family="monospace" font-size="13" letter-spacing="2.5" x="341" y="43" text-anchor="middle">VEHICLE SCAN</text>
+<path d="M39 39H160M520 39H641" stroke="#faf4ff" stroke-opacity=".36"/>
+<circle cx="329" cy="462" r="4" fill="#f6f7ff"/><circle cx="344" cy="462" r="3" fill="#8087b0"/><circle cx="358" cy="462" r="3" fill="#8087b0"/>
+</svg>
+</div>
+</section>
+<section class="features" aria-label="Features">
+<article><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5M8 21H3v-5"/><circle cx="12" cy="12" r="4"/></svg>Photo identification</h2><p>Scan with your camera or choose a photo. Recognition runs on your phone, with 896 vehicle categories across 76 makes.</p></article>
+<article><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v17h18M7 16l5-6 3 3 6-8M16 5h5v5"/></svg>Price guide</h2><p>Filter by year, trim and mileage. Estimates use October 2026 U.S. asking prices. Coverage varies, and actual sale prices may differ.</p></article>
+<article><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5v14M6 5v14M9 5v14M14 5v14M16 5v14M21 5v14"/></svg>VIN lookup</h2><p>Scan a U.S. VIN barcode or enter it manually. Confirm a lookup to send a partial VIN to NHTSA. An internet connection is required.</p></article>
+</section>
+<details><summary>How to install on Android</summary>
+<p>Open the downloaded APK on a phone running Android 8.0 or later. If prompted, allow your browser or file manager to install this app. Tap Install, then Open. You can turn that permission off again afterward.</p>
+<p>Allow camera access for live scanning. To try it without the camera, choose Photos or Manual. Photo matches are estimates. Confirm model years and trims before relying on prices.</p>
+</details>
+<details><summary>File verification and data sources</summary>
+<p>SHA-256 for WAiNK-1.0.apk</p>
+<code>7d18a7f57f541181921609497e602ce3d0aa2ad2376850a2da2fd34396da2393</code>
+<p>The price guide uses 834,646 used listings from the <a href="https://huggingface.co/datasets/KTHESAT/usa-used-car-market-cars-com">AutoMarketAPI / KTHESAT STUDIO dataset</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Listings were filtered, deduplicated, stripped of identifiers, rounded and grouped by vehicle. VIN information comes from <a href="https://vpic.nhtsa.dot.gov/api/">NHTSA vPIC</a>.</p>
+</details>
+</main>
+<footer>
+Independent fan project for personal use. Unaffiliated with Rockstar Games.<br>
+<a href="https://github.com/bmoldo/carvision">AutoVision</a> is licensed under <a href="https://polyformproject.org/licenses/noncommercial/1.0.0/">PolyForm Noncommercial 1.0.0</a>. Commercial use requires a separate license.<br>
+Required Notice: Copyright (c) 2026 AutoVision / Bogdan Moldovan
+</footer>
+</body>
+</html>

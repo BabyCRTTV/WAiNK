@@ -1,0 +1,14 @@
+/out/
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.pass
+*.apk
+*.apk.idsig
+*.parquet
+__pycache__/
+.DS_Store
+local.properties
+/assets/car_classifier.tflite

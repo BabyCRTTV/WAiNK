@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>WAiNK</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<svg id="symbols" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true"><defs>
+<linearGradient id="orb" x1="0" x2=".82" y1=".1" y2="1"><stop stop-color="#32e7ef"/><stop offset=".36" stop-color="#67b4f5"/><stop offset=".66" stop-color="#c783f6"/><stop offset="1" stop-color="#ff4ca8"/></linearGradient>
+<g id="blade"><path d="M0-5 L-5 -26 Q0 -28 5 -26 L4 -5 Z" fill="white"/></g>
+<symbol id="optic" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="32" fill="url(#orb)"/><g transform="translate(32 32) rotate(-12)">
+<use href="#blade"/><use href="#blade" transform="rotate(45)"/><use href="#blade" transform="rotate(90)"/><use href="#blade" transform="rotate(135)"/>
+<use href="#blade" transform="rotate(180)"/><use href="#blade" transform="rotate(225)"/><use href="#blade" transform="rotate(270)"/><use href="#blade" transform="rotate(315)"/>
+<circle r="10" fill="white"/><circle r="7" fill="#161526"/><circle r="2.2" cx="2.6" cy="-2.5" fill="white"/></g></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol>
+<symbol id="pic" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="17" rx="3"/><circle cx="8" cy="9" r="1.6"/><path d="m3 17 5-4 3 2 5-5 5 5"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.3"/></symbol>
+<symbol id="car" viewBox="0 0 24 24"><path d="m3 11 3-6h12l3 6 1 2v5H2v-5zM3 11h18M5 14.5h2m10 0h2M4 18v2m16-2v2"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4-7 4z"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4L8 20l-5 1zM14 6l4 4"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="barcode" viewBox="0 0 24 24"><path d="M2 5v14M6 5v14M9 5v14M14 5v14M16 5v14M21 5v14"/></symbol>
+</defs></svg>
+<main id="scanner">
+<div id="shade"></div>
+<header id="top"><div class="word"><svg><use href="#optic"/></svg>WAiNK</div>
+<div id="compass" hidden><div id="bear"></div><div id="heading"></div></div>
+<div class="tools"><button id="flash" class="round" aria-label="Torch" hidden><svg class="ico"><use href="#bolt"/></svg></button><button id="help" class="round" aria-label="Help and credits"><svg class="ico"><use href="#info"/></svg></button></div></header>
+<div id="touch">
+<div id="target"><i></i><i></i><i></i><i></i><div id="marker"></div><div id="cross"></div><div id="sweep"></div></div>
+</div>
+<div id="disabled" hidden><h2>Camera off</h2><p id="reason"></p><button class="light" id="allow">Enable camera</button></div>
+<div id="pad">
+<button id="zoom" class="round" hidden>1×</button>
+<div id="modes"><button class="selected" id="vehicle">Vehicle</button><button id="vinMode">VIN</button><button id="manual">Manual</button></div>
+<div id="capture">
+<button id="photos" class="side"><svg class="ico"><use href="#pic"/></svg>Photos</button>
+<button id="shutter" aria-label="Hold to scan"><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" stroke="#FFFFFF82" fill="none" stroke-width="3"/><circle id="arc" cx="50" cy="50" r="47" stroke="#ffffff" fill="none" stroke-width="5" stroke-dasharray="295.3" stroke-dashoffset="295.3" stroke-linecap="round"/></svg><svg id="lensmark"><use href="#optic"/></svg></button>
+<button id="saved" class="side"><svg class="ico"><use href="#stack"/></svg>Collection</button>
+</div>
+<div id="hint">Hold to <strong>WAiNK it</strong></div>
+</div>
+</main>
+<div id="result" hidden></div>
+<div id="scrim" hidden><div id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="loading" hidden><svg><use href="#optic"/></svg><span id="busyText"></span><button id="cancelBusy">Cancel</button></div>
+<div id="toast" role="status" hidden></div>
+<script src="app.js"></script></body></html>
